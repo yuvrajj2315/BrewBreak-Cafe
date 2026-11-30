@@ -1,0 +1,2 @@
+const {db,respond,enabled}=require('./_shared');
+exports.handler=async e=>{if(e.httpMethod!=='GET')return respond(405,{error:'Method not allowed'});try{const {data,error}=await db().from('products').select('id,name,category,description,diet,type,price,available,image_url').order('sort_order');if(error)throw error;return respond(200,{products:data,ordering_enabled:enabled()})}catch(err){console.error('menu',err);return respond(503,{error:'Menu service unavailable'})}};

@@ -1,0 +1,1 @@
+const {respond}=require('./_shared');exports.handler=async e=>{if(e.httpMethod!=='GET')return respond(405,{error:'Method not allowed'});return respond(200,{url:process.env.SUPABASE_URL||'',anonKey:process.env.SUPABASE_ANON_KEY||''})};
